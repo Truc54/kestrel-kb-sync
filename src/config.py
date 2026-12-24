@@ -21,10 +21,12 @@ class Settings:
     zendesk_base_url: str
     article_limit: int
     vector_store_name: str
+    vector_store_id: str | None
     gemini_model: str
     chunk_max_tokens: int
     chunk_overlap_tokens: int
     articles_dir: Path
+    state_file: Path
     logs_dir: Path
     gist_token: str | None
     gist_id: str | None
@@ -40,6 +42,7 @@ class Settings:
         base_url = os.getenv("ZENDESK_BASE_URL", "https://support.optisigns.com").rstrip("/")
         article_limit = int(os.getenv("ARTICLE_LIMIT", "35"))
         vector_store_name = os.getenv("VECTOR_STORE_NAME", "kestrel-kb-store").strip()
+        vector_store_id = os.getenv("FILE_SEARCH_STORE_ID", "").strip() or None
         gemini_model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip()
         chunk_max_tokens = int(os.getenv("CHUNK_MAX_TOKENS", "400"))
         chunk_overlap_tokens = int(os.getenv("CHUNK_OVERLAP_TOKENS", "40"))
@@ -54,10 +57,12 @@ class Settings:
             zendesk_base_url=base_url,
             article_limit=article_limit,
             vector_store_name=vector_store_name,
+            vector_store_id=vector_store_id,
             gemini_model=gemini_model,
             chunk_max_tokens=chunk_max_tokens,
             chunk_overlap_tokens=chunk_overlap_tokens,
             articles_dir=Path(os.getenv("ARTICLES_DIR", "data/articles")),
+            state_file=Path(os.getenv("STATE_FILE", "data/state.json")),
             logs_dir=Path(os.getenv("LOGS_DIR", "logs")),
             gist_token=os.getenv("GIST_TOKEN", "").strip() or None,
             gist_id=os.getenv("GIST_ID", "").strip() or None,
