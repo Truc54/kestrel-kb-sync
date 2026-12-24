@@ -43,7 +43,7 @@ class Settings:
         article_limit = int(os.getenv("ARTICLE_LIMIT", "35"))
         vector_store_name = os.getenv("VECTOR_STORE_NAME", "kestrel-kb-store").strip()
         vector_store_id = os.getenv("FILE_SEARCH_STORE_ID", "").strip() or None
-        gemini_model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip()
+        gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
         chunk_max_tokens = int(os.getenv("CHUNK_MAX_TOKENS", "400"))
         chunk_overlap_tokens = int(os.getenv("CHUNK_OVERLAP_TOKENS", "40"))
 
