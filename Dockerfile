@@ -10,7 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
 COPY scripts/ ./scripts/
-COPY main.py .
+COPY tests/ ./tests/
+COPY pytest.ini main.py ./
 
-ENTRYPOINT ["python"]
+ENTRYPOINT ["python", "scripts/docker_entrypoint.py"]
 CMD ["main.py"]

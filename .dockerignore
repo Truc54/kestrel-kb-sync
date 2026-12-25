@@ -16,7 +16,6 @@ __pycache__/
 .coverage
 htmlcov/
 assets/
-tests/
 .vscode/
 .idea/
 .DS_Store

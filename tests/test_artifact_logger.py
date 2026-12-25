@@ -139,7 +139,7 @@ def test_publish_run_to_gist_updates_markdown_and_json() -> None:
         )
     )
     gist_url = publish_run_to_gist(
-        gist_token="ghp_test",
+        gist_token="dummy-gist-token",
         gist_id="gist123",
         last_run_payload=payload,
         session=fake_session,  # type: ignore[arg-type]
@@ -174,7 +174,7 @@ def test_record_run_artifacts_skips_gist_when_unconfigured_or_dry_run(tmp_path: 
     # Dry run does not write state.json and does not publish to Gist even if configured.
     dry_settings = _make_settings(
         tmp_path / "dry",
-        gist_token="ghp_test",
+        gist_token="dummy-gist-token",
         gist_id="gist123",
     )
     dry_result = record_run_artifacts(
