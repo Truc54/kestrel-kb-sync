@@ -23,7 +23,7 @@ NOISE_TAGS = (
 )
 
 NOISE_CLASS_PATTERN = re.compile(
-    r"(^|[-_])(nav|navbar|breadcrumb|breadcrumbs|ad|ads|advert|advertisement|banner|promo|sidebar|share|social)($|[-_])",
+    r"(^|[\s\-_])(nav|navbar|breadcrumb|breadcrumbs|ad|ads|advert|advertisement|banner|promo|sidebar|share|social)($|[\s\-_])",
     re.IGNORECASE,
 )
 

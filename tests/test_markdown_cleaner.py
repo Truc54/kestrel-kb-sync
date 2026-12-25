@@ -19,6 +19,7 @@ def test_strips_navigation_scripts_styles_and_ads() -> None:
     <script>alert("xss");</script>
     <style>.hidden { display: none; }</style>
     <div class="promo-banner">Buy now!</div>
+    <div class="widget ad">Multi-class ad</div>
     <div id="sidebar-ad">Sponsored</div>
     <article>
         <h1>How to Use YouTube</h1>
@@ -39,6 +40,7 @@ def test_strips_navigation_scripts_styles_and_ads() -> None:
         "alert(",
         ".hidden",
         "Buy now!",
+        "Multi-class ad",
         "Sponsored",
         "Related sidebar",
         "Copyright 2026",

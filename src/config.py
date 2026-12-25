@@ -39,18 +39,24 @@ class Settings:
         if require_api_key and not api_key:
             raise ValueError("Missing API_KEY (or GEMINI_API_KEY) environment variable.")
 
-        base_url = os.getenv("ZENDESK_BASE_URL", "https://support.optisigns.com").rstrip("/")
-        article_limit = int(os.getenv("ARTICLE_LIMIT", "35"))
-        vector_store_name = os.getenv("VECTOR_STORE_NAME", "kestrel-kb-store").strip()
-        vector_store_id = os.getenv("FILE_SEARCH_STORE_ID", "").strip() or None
-        gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
-        chunk_max_tokens = int(os.getenv("CHUNK_MAX_TOKENS", "400"))
-        chunk_overlap_tokens = int(os.getenv("CHUNK_OVERLAP_TOKENS", "40"))
+        base_url = (
+            os.getenv("ZENDESK_BASE_URL") or "https://support.optisigns.com"
+        ).strip().rstrip("/")
+        article_limit = int((os.getenv("ARTICLE_LIMIT") or "35").strip())
+        vector_store_name = (
+            os.getenv("VECTOR_STORE_NAME") or "kestrel-kb-store"
+        ).strip()
+        vector_store_id = (os.getenv("FILE_SEARCH_STORE_ID") or "").strip() or None
+        gemini_model = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash").strip()
+        chunk_max_tokens = int((os.getenv("CHUNK_MAX_TOKENS") or "400").strip())
+        chunk_overlap_tokens = int((os.getenv("CHUNK_OVERLAP_TOKENS") or "40").strip())
 
-        if chunk_max_tokens > 512:
-            raise ValueError("CHUNK_MAX_TOKENS must be <= 512 for Gemini white_space_config.")
-        if chunk_overlap_tokens >= chunk_max_tokens:
-            raise ValueError("CHUNK_OVERLAP_TOKENS must be smaller than CHUNK_MAX_TOKENS.")
+        if article_limit <= 0:
+            raise ValueError("ARTICLE_LIMIT must be a positive integer.")
+        if chunk_max_tokens <= 0 or chunk_max_tokens > 512:
+            raise ValueError("CHUNK_MAX_TOKENS must be between 1 and 512 for Gemini white_space_config.")
+        if chunk_overlap_tokens < 0 or chunk_overlap_tokens >= chunk_max_tokens:
+            raise ValueError("CHUNK_OVERLAP_TOKENS must satisfy 0 <= overlap < CHUNK_MAX_TOKENS.")
 
         return cls(
             api_key=api_key,
@@ -61,9 +67,9 @@ class Settings:
             gemini_model=gemini_model,
             chunk_max_tokens=chunk_max_tokens,
             chunk_overlap_tokens=chunk_overlap_tokens,
-            articles_dir=Path(os.getenv("ARTICLES_DIR", "data/articles")),
-            state_file=Path(os.getenv("STATE_FILE", "data/state.json")),
-            logs_dir=Path(os.getenv("LOGS_DIR", "logs")),
-            gist_token=os.getenv("GIST_TOKEN", "").strip() or None,
-            gist_id=os.getenv("GIST_ID", "").strip() or None,
+            articles_dir=Path((os.getenv("ARTICLES_DIR") or "data/articles").strip()),
+            state_file=Path((os.getenv("STATE_FILE") or "data/state.json").strip()),
+            logs_dir=Path((os.getenv("LOGS_DIR") or "logs").strip()),
+            gist_token=(os.getenv("GIST_TOKEN") or "").strip() or None,
+            gist_id=(os.getenv("GIST_ID") or "").strip() or None,
         )
